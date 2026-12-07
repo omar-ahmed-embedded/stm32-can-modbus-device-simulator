@@ -1,0 +1,93 @@
+# .gitignore: keep only source files in git.
+# Rule of thumb: if a tool can rebuild it, or it only describes one person's
+# window layout, it does not belong here.
+# Note: git has no end-of-line comments. "# ..." after a pattern would become
+# part of the pattern, so every comment sits on its own line.
+
+# ===========================================================================
+# KiCad (8 / 9)
+# Tracked: .kicad_pro .kicad_sch .kicad_pcb .kicad_sym .pretty/ lib tables .kicad_dru
+# ===========================================================================
+# per-user local settings (visible layers, open sheet, window state)
+*.kicad_prl
+# zip snapshots KiCad writes on every save
+*-backups/
+# footprint library cache, rebuilt when missing
+fp-info-cache
+# lock file while a schematic/board is open
+~*.lck
+# crash-recovery autosaves and their index
+_autosave-*
+\#auto_saved_files\#
+# older-style backup copies
+*.bak
+*-bak
+# KiCad 5 symbol cache, only if a legacy file sneaks in
+*-cache.lib
+
+# Fab outputs: ignored everywhere EXCEPT hardware/fab/<rev>/, where the files
+# actually sent to the fab are kept as a record of what was built.
+*.gbr
+*.gbrjob
+*.drl
+*.g[tb][lospa]
+*.gm[0-9]*
+*-pos.csv
+*-bom.csv
+!hardware/fab/**
+
+# ===========================================================================
+# STM32CubeIDE / CubeMX
+# Tracked: .ioc .project .cproject .mxproject *.ld *.launch Core/ Drivers/
+# ===========================================================================
+# build configuration output folders
+Debug/
+Release/
+# regenerated compiler built-in discovery cache. The **/ is needed: a pattern
+# with a slash in the middle is anchored to the repo root otherwise.
+**/.settings/language.settings.xml
+# Eclipse workspace data, if the workspace ever ends up inside the repo
+.metadata/
+# build products: objects, dependencies, stack usage (-fstack-usage),
+# complexity reports, images, linker map, listing
+*.o
+*.d
+*.su
+*.cyclo
+*.elf
+*.axf
+*.map
+*.list
+*.bin
+*.hex
+*.srec
+
+# ===========================================================================
+# Host unit tests (CMake + Unity)
+# ===========================================================================
+build/
+cmake-build-*/
+CMakeUserPresets.json
+Testing/
+
+# ===========================================================================
+# Python (tools, HIL tests). Tracked: tools/requirements.txt
+# ===========================================================================
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+
+# ===========================================================================
+# Office, editors, OS
+# ===========================================================================
+# Word/Excel lock files while a document is open
+~$*
+.vscode/
+# Claude Code per-user settings (all of .claude/ is also in .git/info/exclude)
+.claude/settings.local.json
+*.swp
+Thumbs.db
+desktop.ini
+.DS_Store
