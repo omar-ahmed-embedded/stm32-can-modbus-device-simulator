@@ -24,6 +24,8 @@ _autosave-*
 *-bak
 # KiCad 5 symbol cache, only if a legacy file sneaks in
 *-cache.lib
+# KiCad 10 local history (per-PC snapshots of every save)
+.history/
 
 # Fab outputs: ignored everywhere EXCEPT hardware/fab/<rev>/, where the files
 # actually sent to the fab are kept as a record of what was built.
