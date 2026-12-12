@@ -1,0 +1,57 @@
+---
+description: Run one task from tasks.json (e.g. /task 5.2)
+argument-hint: <task-id>
+---
+
+Run task **$ARGUMENTS** from `tasks.json`, following the rules in CLAUDE.md.
+
+1. Find task $ARGUMENTS in `tasks.json`. If it does not exist, say so and stop.
+   Check every id in its `depends_on` has status `done`. If not, list the missing ones and stop.
+   Set its status to `in_progress`.
+2. Read `docs/decisions.md` and every file in the task's `inputs` that exists.
+3. **Explain before building.** Give Omar:
+   - the goal in two sentences,
+   - the segments you will split it into,
+   - every new term defined before it is used,
+   - the reference-manual / datasheet sections that cover it (RM0440 for the G474, the part
+     datasheet for everything else), saying when you are unsure of a section number,
+   - concrete numbers (timings, register values, resistor values) with the arithmetic shown.
+   Save this explanation as a note (see "Task notes" below) named `task-$ARGUMENTS-before`.
+   Then **stop and wait** for Omar to say go.
+4. Implement. Firmware tasks: you write the code. Hardware tasks (owner `omar`): Omar draws in
+   KiCad; you write the spec, calculations and checklists, then review his `.kicad_sch` /
+   `.kicad_pcb` / ERC / DRC output as text.
+   If the task has `"review": "subagent"`, run the review in a fresh subagent and give it only
+   the task's acceptance list and the files, not your reasoning.
+5. **Walk through what you made**, segment by segment. Point out the 2–3 places most likely to
+   come up in an interview. List what Omar should verify himself (capture, measurement,
+   datasheet cross-check).
+6. Check every item in `acceptance` and report pass / fail / needs-hardware.
+   Save the walkthrough and the acceptance results as a note named `task-$ARGUMENTS-after`.
+7. Set the status to `review`, append any new decision to `docs/decisions.md`, put anything
+   noticed for other tasks into their `notes` field, and propose a commit message
+   (conventional commits). **Do not commit or push.**
+
+## Task notes
+
+Each task produces two Word files in `docs/notes/`: `task-<id>-before.docx` and `task-<id>-after.docx`.
+
+1. Write the note in Markdown to `docs/notes/task-<id>-before.md` (or `-after.md`).
+2. Convert it: `uv run python tools/md2docx.py docs/notes/task-<id>-before.md` (uses the repo `.venv`; set up once with `uv venv .venv` and `uv pip install -r tools/requirements.txt`)
+   This writes the `.docx` next to it with the project's house style.
+3. Delete the `.md` afterwards; only the `.docx` is kept.
+
+Style for notes, same as `docs/Project Guide.docx`:
+- Clear, clean and relaxed. Short sentences, plain words, no showing off.
+- Follow "The task note files" in CLAUDE.md: as simple and clear as possible, progressive (big
+  picture first, each section builds only on earlier ones), on point (only what this task touches,
+  no filler, no repetition; point to the Project Guide instead of re-explaining).
+- Start with a title line `# Task <id>: <title> (before)` or `(after)`.
+- **Before** note sections: `## What we are doing`, `## Why it matters`, `## New terms`,
+  `## How we will do it` (the segments), `## The numbers` (worked arithmetic), `## Where to read more`.
+- **After** note sections: `## What was done`, `## Walkthrough` (one `###` per segment),
+  `## Interview points`, `## Check it yourself`, `## Acceptance results` (a table: item / result / how checked),
+  `## Open points`.
+- Define every new term the first time it appears. Use tables for numbers and comparisons.
+- Use only the Markdown the converter supports: `#`, `##`, `###`, paragraphs, `-` bullets,
+  `1.` numbered lists, `>` notes, fenced code blocks, tables, `**bold**`, `*italic*`, `` `code` ``.

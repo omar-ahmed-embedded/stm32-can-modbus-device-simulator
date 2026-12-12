@@ -101,6 +101,7 @@ void Error_Handler(void);
 #define ENC_B_GPIO_Port GPIOC
 #define ENC_SW_Pin GPIO_PIN_8
 #define ENC_SW_GPIO_Port GPIOC
+#define ENC_SW_EXTI_IRQn EXTI9_5_IRQn
 #define MCO_Pin GPIO_PIN_8
 #define MCO_GPIO_Port GPIOA
 #define USB_DM_Pin GPIO_PIN_11

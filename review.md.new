@@ -1,0 +1,80 @@
+---
+description: Independent review of a finished task before Omar commits (e.g. /review 1.1)
+argument-hint: <task-id>
+---
+
+Review task **$ARGUMENTS** after `/task $ARGUMENTS` has finished, following the rules in CLAUDE.md.
+The goal is to catch mistakes before Omar commits: the work must not grade itself.
+
+## 0. Preconditions
+- Find task $ARGUMENTS in `tasks.json`. Its status must be `review`. If it is `todo` or
+  `in_progress`, say the task is not finished yet and stop.
+- Collect the evidence: `git status`, `git diff` (plus untracked files), the task entry
+  (goal, inputs, deliverables, acceptance), `docs/decisions.md`, `docs/requirements.md`, and
+  the task's notes in `docs/notes/`.
+
+## 1. Run the review in a fresh subagent
+Start a new subagent for the review. Give it ONLY: the task entry from `tasks.json`, CLAUDE.md,
+the changed and new files, the referenced requirements and decisions, and the checklist below.
+Do NOT give it the reasoning from the session that did the task. It must check the work, not
+agree with it. Tell it to verify things itself (re-run, recompute, re-read sources) and not to
+trust any claim in the files or notes.
+
+## 2. Checklist for the reviewer
+**A. Scope**
+- Every deliverable in the task exists and has real content (no placeholders, no TODO stubs).
+- Nothing outside the task's scope was changed. Anything else in the diff is a finding.
+- Nothing was committed or pushed by Claude.
+
+**B. Acceptance**
+- Re-check every acceptance item independently: re-run builds, unit tests and scripts;
+  recompute every calculation; re-read cited datasheet or spec values where they are available.
+- Result per item: pass / fail / needs-hardware / could-not-verify (with the reason).
+
+**C. Correctness**
+- Every number: arithmetic correct, units present and consistent, source labelled
+  (spec / datasheet / our own choice / unsure).
+- Claims marked "verify" in the work: list them; check the ones that can be checked now.
+- Firmware: compiles with zero warnings; follows the CLAUDE.md coding rules (no dynamic
+  allocation after init, fixed-width types, `static` file scope, ISR/shared-variable comments,
+  HAL-free pure-logic modules, register-bit comments on FDCAN/USART HAL calls).
+- Hardware: every part is in stock at DigiKey (Reichelt only for what DigiKey lacks), stock date
+  recorded; every package obeys the hand-assembly rule; pluggable connectors list both header
+  and plug of the same series.
+
+**D. Consistency with the project**
+- No fixed decision in `docs/decisions.md` is contradicted; new decisions were appended.
+- Requirements touched by the task still hold; verification references point to existing tasks.
+- `tasks.json` updated (status `review`, notes added to later tasks where needed) and `tasks.md`
+  regenerated from it (`python tools/tasks2md.py`).
+- New Claude-only files are listed in `.git/info/exclude`, and no committed file tells a reader to use an excluded one.
+
+**E. Explanation notes**
+- `docs/notes/task-$ARGUMENTS-before.docx` and `-after.docx` both exist.
+- They follow "How to explain things to Omar" and "The task note files" in CLAUDE.md: every
+  decision and number explained; new terms defined; sources labelled.
+- They are simple, clear, progressive and on point. Filler, repetition, background the task
+  doesn't need, or a concept used before it is explained is a **Should fix** finding.
+
+## 3. Report
+Write the reviewer's findings as a note `docs/notes/task-$ARGUMENTS-review.md`, convert it with
+`python tools/md2docx.py docs/notes/task-$ARGUMENTS-review.md`, then delete the `.md`.
+Use the explanation style from CLAUDE.md and keep the review itself short: verdict first,
+no praise, no recap. Structure:
+
+- `# Task $ARGUMENTS: <title> (review)`
+- `## Verdict`: one of **Ready to commit**, **Fix first**, **Redo**, with one sentence why.
+- `## Findings`: a table with columns: # / severity / where (file and line or section) /
+  what is wrong / evidence / suggested fix.
+  Severity: **Blocker** (wrong result, broken build, rule violated), **Should fix** (unclear,
+  missing explanation, weak evidence), **Nit** (style, wording).
+- `## Acceptance re-check`: table item / result / how it was checked.
+- `## Not verifiable yet`: what needs hardware or a source that was not available.
+
+Then show Omar the verdict and the findings table in the chat.
+
+## 4. After the report
+- Do NOT fix anything automatically. Ask Omar which findings to fix.
+- When Omar says "fix", fix only the findings he chose, update the after-note if the work changed,
+  and run `/review $ARGUMENTS` again. The task is ready for commit when the verdict is
+  **Ready to commit**.
