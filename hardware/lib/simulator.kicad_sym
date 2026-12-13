@@ -2125,7 +2125,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "simulator:SOT-223-3_TabPin2"
+		(property "Footprint" "simulator:SOT-223-3_TabPin4"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2263,6 +2263,24 @@
 					)
 				)
 				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 -7.62 90)
+				(length 2.54)
+				(name "TAB"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2474,7 +2492,7 @@
 		(in_pos_files yes)
 		(duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "J"
-			(at 0 22.225 0)
+			(at 0 28.575 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2484,7 +2502,7 @@
 			)
 		)
 		(property "Value" "USB4085-GF-A"
-			(at 0 19.685 0)
+			(at 0 26.035 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2571,6 +2589,72 @@
 			)
 		)
 		(symbol "USB4085-GF-A_0_0"
+			(rectangle
+				(start 10.16 23.114)
+				(end 9.144 22.606)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start 10.16 20.574)
+				(end 9.144 20.066)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start 10.16 18.034)
+				(end 9.144 17.526)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -2.794 -17.78)
+				(end -2.286 -16.764)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start 2.286 -17.78)
+				(end 2.794 -16.764)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -5.334 -17.78)
+				(end -4.826 -16.764)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
 			(rectangle
 				(start -0.254 -17.78)
 				(end 0.254 -16.764)
@@ -2684,7 +2768,7 @@
 		)
 		(symbol "USB4085-GF-A_0_1"
 			(rectangle
-				(start -10.16 17.78)
+				(start -17.78 24.13)
 				(end 10.16 -17.78)
 				(stroke
 					(width 0.254)
@@ -2895,7 +2979,7 @@
 		)
 		(symbol "USB4085-GF-A_1_1"
 			(pin passive line
-				(at 0 -22.86 90)
+				(at -5.08 -22.86 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -2913,7 +2997,7 @@
 				)
 			)
 			(pin passive line
-				(at 15.24 15.24 180)
+				(at 15.24 22.86 180)
 				(length 5.08)
 				(name "VBUS"
 					(effects
@@ -3003,9 +3087,8 @@
 				)
 			)
 			(pin passive line
-				(at 15.24 15.24 180)
+				(at 15.24 20.32 180)
 				(length 5.08)
-				(hide yes)
 				(name "VBUS"
 					(effects
 						(font
@@ -3022,9 +3105,8 @@
 				)
 			)
 			(pin passive line
-				(at 0 -22.86 90)
+				(at -2.54 -22.86 90)
 				(length 5.08)
-				(hide yes)
 				(name "GND"
 					(effects
 						(font
@@ -3043,7 +3125,6 @@
 			(pin passive line
 				(at 0 -22.86 90)
 				(length 5.08)
-				(hide yes)
 				(name "GND"
 					(effects
 						(font
@@ -3060,9 +3141,8 @@
 				)
 			)
 			(pin passive line
-				(at 15.24 15.24 180)
+				(at 15.24 17.78 180)
 				(length 5.08)
-				(hide yes)
 				(name "VBUS"
 					(effects
 						(font
@@ -3153,7 +3233,6 @@
 			(pin passive line
 				(at 15.24 15.24 180)
 				(length 5.08)
-				(hide yes)
 				(name "VBUS"
 					(effects
 						(font
@@ -3170,9 +3249,8 @@
 				)
 			)
 			(pin passive line
-				(at 0 -22.86 90)
+				(at 2.54 -22.86 90)
 				(length 5.08)
-				(hide yes)
 				(name "GND"
 					(effects
 						(font
@@ -3181,6 +3259,60 @@
 					)
 				)
 				(number "B12"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -15.24 -22.86 90)
+				(length 5.08)
+				(name "SHIELD"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "S1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -12.7 -22.86 90)
+				(length 5.08)
+				(name "SHIELD"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "S2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -10.16 -22.86 90)
+				(length 5.08)
+				(name "SHIELD"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "S3"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -3198,7 +3330,7 @@
 						)
 					)
 				)
-				(number "SH"
+				(number "S4"
 					(effects
 						(font
 							(size 1.27 1.27)

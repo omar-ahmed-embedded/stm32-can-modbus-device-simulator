@@ -32,9 +32,9 @@ Tool versions: KiCad 10.0.8. Checks done 2026-12-12.
 |---|---|---|---|---|---|
 | U1 | STM32G474RET6 | `STM32G474RET6` | `LQFP-64_10x10mm_P0.5mm` | `LQFP-64_10x10mm_P0.5mm.step` | KiCad `MCU_ST_STM32G4:STM32G474RETx` (flattened from `STM32G474R_B-C-E_Tx`) |
 | Y1 | J49SMH-A-G-G-K-8M0 | `Crystal_8MHz_J49SMH` | `Crystal_SMD_HC49-SD_HandSoldering` | `Crystal_SMD_HC49-SD.step` | KiCad `Device:Crystal`, `Crystal` footprint lib |
-| U2 | TLV1117LV33DCYR | `TLV1117LV33DCY` | `SOT-223-3_TabPin2` | `SOT-223.step` | KiCad `Regulator_Linear:TLV1117-33` (flattened from `LT1117-2.85`) |
+| U2 | TLV1117LV33DCYR | `TLV1117LV33DCY` | `SOT-223-3_TabPin4` | `SOT-223.step` | KiCad `Regulator_Linear:TLV1117-33` (flattened from `LT1117-2.85`); footprint from KiCad `SOT-223-3_TabPin2`, tab pad renumbered 4 (task 1.3) |
 | F1 | 1206L050YR | `Polyfuse_1206L050` | `Fuse_1206_3216Metric_Pad1.42x1.75mm_HandSolder` | `Fuse_1206_3216Metric.step` | KiCad `Device:Polyfuse` |
-| J1 | USB4085-GF-A | `USB4085-GF-A` | `USB_C_Receptacle_GCT_USB4085` | `USB_C_Receptacle_GCT_USB4085.step` | KiCad `Connector:USB_C_Receptacle_USB2.0_16P` |
+| J1 | USB4085-GF-A | `USB4085-GF-A` | `USB_C_Receptacle_GCT_USB4085` | `USB_C_Receptacle_GCT_USB4085.step` | KiCad `Connector:USB_C_Receptacle_USB2.0_16P`; pins un-stacked and shell pads renumbered S1-S4 (task 1.3) |
 | U3 | USBLC6-2SC6 | `USBLC6-2SC6` | `SOT-23-6_Handsoldering` | `SOT-23-6.step` | KiCad `Power_Protection:USBLC6-2SC6` (flattened from `USBLC6-2P6`) |
 | U4 | TCAN3413DR | `TCAN3413DR` | `SOIC-8_3.9x4.9mm_P1.27mm` | `SOIC-8_3.9x4.9mm_P1.27mm.step` | Symbol drawn for this project; footprint KiCad |
 | D1 | VCAN36A2-03SHE3A18 | `VCAN36A2-03S` | `SOT-23_Handsoldering` | `SOT-23.step` | KiCad `Device:D_TVS_Dual_AAC` |
@@ -63,9 +63,9 @@ Pad sizes are copper sizes in mm.
 |---|---|---|---|
 | STM32G474RET6 | All 64 pin numbers and names compared by script with ST's CubeMX pin database for STM32G474R(B-C-E)Tx: 0 mismatches. NRST is named `PG10` and BOOT0 `PB8` in the symbol (both functions share those pins); nets in the schematic will be labelled NRST / BOOT0. | LQFP-64 10x10 mm, pitch 0.5 mm. ST recommended land (DS12288 section 6.4, Figure 63): pads 0.3 x 1.2, rows 10.3 mm apart inside and 12.7 mm outside. KiCad pads 0.30 x 1.55, 9.8 mm inside and 12.9 mm outside, so they cover ST's land fully; lead tips at 12.0 mm across (Table 115, D). Pin 1 at top-left, marked on silk and fab. KiCad has no hand-solder variant; the copper past the lead tip (0.45 mm) is enough for drag soldering. | pass |
 | J49SMH crystal | 2 pins, non-polarised. | Datasheet pad layout: two pads 5.5 x 2.0, gap 4.4, so pad centres at +/-4.95. Hand-solder footprint: pads 7.875 x 2.0 at +/-5.94, inner edges at +/-2.0 (datasheet +/-2.2). The pads cover the recommended land and reach 2.2 mm further out for the iron (9.875 - 7.7 mm). Body 11.5 x 4.8 vs package 11.7 x 4.8 max. | pass |
-| TLV1117LV33 (DCY) | 1 GND, 2 OUT (and tab), 3 IN: matches TI datasheet pin table. | SOT-223: pitch 2.3, pads 2.0 x 1.5, tab pad 2.0 x 3.8 tied to pin 2 (OUT), matching the DCY package. | pass |
+| TLV1117LV33 (DCY) | 1 GND, 2 OUT, 3 IN, 4 TAB: matches TI datasheet pin table (the tab is internally OUT). Pin 4 TAB is its own drawn pin, wired to +3V3 on the schematic. | SOT-223: pitch 2.3, pads 2.0 x 1.5, tab pad 2.0 x 3.8 numbered 4, matching the DCY package. | pass |
 | 1206L050 polyfuse | 2 pins, non-polarised. | Generic 1206 (3216) hand-solder pads 1.425 x 1.75 at +/-1.4875, so copper from 0.775 to 2.2 mm from centre (gap 1.55 mm, outer span 4.4 mm). Littelfuse 1206L datasheet (rev. 02/26/24, page 4, "Pad Layout"): pads 1.00 x 1.80, gap 1.80, so copper from 0.9 to 1.9 mm. Ours covers it lengthwise and is 0.05 mm less tall (1.75 vs 1.80), negligible. | pass |
-| USB4085-GF-A | 16 contacts A1-A12/B1-B12 (USB 2.0 subset) + shield, numbering matches GCT drawing. | GCT drawing sheets 1-2: pitch 0.85, rows 1.35 apart, pin drill 0.40 (KiCad pad 0.7, GCT recommends 0.65), shell slots 0.6 x 2.1 and 0.6 x 1.4 (pads 0.9 x 2.4 / 0.9 x 1.7). | pass |
+| USB4085-GF-A | 16 contacts A1-A12/B1-B12 (USB 2.0 subset) + 4 shell tabs S1-S4, numbering matches GCT drawing. Every contact is its own visible pin: VBUS A4/A9/B4/B9 and GND A1/A12/B1/B12 no longer stacked or hidden. | GCT drawing sheets 1-2: pitch 0.85, rows 1.35 apart, pin drill 0.40 (KiCad pad 0.7, GCT recommends 0.65), shell slots 0.6 x 2.1 and 0.6 x 1.4 (pads 0.9 x 2.4 / 0.9 x 1.7). | pass |
 | USBLC6-2SC6 | 1 and 6 I/O1, 2 GND, 3 and 4 I/O2, 5 VBUS: matches ST datasheet. | SOT-23-6 hand-solder: pitch 0.95, pads 1.56 x 0.65, pin 1 top-left. | pass |
 | TCAN3413DR | 1 TXD, 2 GND, 3 VCC, 4 RXD, 5 VIO, 6 CANL, 7 CANH, 8 STB: drawn from TI Table 4-1 and read back. | SOIC-8 (TI D package, 4.9 x 6.0 mm): pitch 1.27, pads 1.95 x 0.6 at +/-2.475, so copper from 1.5 to 3.45 mm from centre; lead tips at 3.0 mm (6.0 mm typical span), leaving 0.45 mm of pad beyond the tip for the iron; 0.35 mm with the widest part (6.2 mm span, tip at 3.1 mm). | pass |
 | VCAN36A2-03S | Pins 1 and 2 = lines, pin 3 = common (GND); bidirectional symmetrical diodes, same as `D_TVS_Dual_AAC`. | SOT-23 hand-solder: pins 1/2 on one side at 0.95 pitch, pin 3 opposite, pads 1.9 x 0.8. | pass |
@@ -86,6 +86,19 @@ Pad sizes are copper sizes in mm.
   appear. The PEC11R model was added afterwards and its file path resolves; its position was not rendered.
 - **Fresh clone**: the scratch copy was a plain copy of `hardware/` in another folder, with no global
   library involved; all symbols, footprints and models resolved through `${KIPRJMOD}`.
+
+## Changes to library parts (task 1.3)
+
+Project rule: every footprint pad has its own visible symbol pin, with no hidden or stacked pins, so the schematic matches the board 1:1.
+
+| Part | Before | After | Why |
+|---|---|---|---|
+| J1 USB4085-GF-A symbol | A9, B4, B9 hidden and stacked on A4 (VBUS); A12, B1, B12 hidden and stacked on A1 (GND); one SH pin | 16 contact pins, each visible at its own spot; 4 SHIELD pins S1-S4; body widened to the left | One wire per pad; nothing connects "invisibly" |
+| J1 footprint | 4 shell pads all numbered `SH` | numbered `S1` to `S4` | One pad number per symbol pin |
+| U2 symbol | 3 pins (tab shared pin 2) | pin 4 `TAB` (passive) added on the bottom edge | The tab pad gets its own pin and wire |
+| U2 footprint | `SOT-223-3_TabPin2`, tab pad numbered `2` | `SOT-223-3_TabPin4`, tab pad numbered `4` | Same reason; renamed so the name says which pin the tab is |
+
+Checked after the change: ERC, a netlist export (all 20 J1 pads and all 4 U2 pads on their nets) and a test "Update PCB from Schematic" (52 of 52 pads bound).
 
 ## Open items
 

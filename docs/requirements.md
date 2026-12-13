@@ -45,8 +45,8 @@ setting, not a constant.
 | REQ-11 | Total current drawn from VBUS is ≤ 300 mA in the worst case: CAN dominant at high bus load, RS-485 transmitting into 54 Ω, OLED fully lit, all LEDs on. | MUST | A (1.1, 1.3), T (4.1) | Worst case 275 mA in 1.1 (component-selection.md section 7), 8 % under the limit; the OLED figure (90 mA) needs measuring. USB 2.0 limit 500 mA. |
 | REQ-12 | Capacitance placed directly on VBUS is ≤ 10 µF. | MUST | I (1.3, 1.6) | USB 2.0 inrush rule. |
 | REQ-13 | VBUS has a resettable overcurrent fuse (polyfuse) and ESD protection; USB D+/D- have ESD protection. | MUST | I (1.3, 1.6) | |
-| REQ-14 | The 3.3 V rail comes from a regulator whose dissipation at worst-case load stays inside its package rating with margin. | MUST | A (1.3) | 1.1 worst case: 0.54 W, 34 °C rise in SOT-223 with the OLED on 3.3 V; 0.36 W with the OLED on 5 V (component-selection.md 2.4). |
-| REQ-15 | The 3.3 V rail stays within 3.3 V ± 3 % at worst-case load. | MUST | T (4.1) | Tolerance is our own choice; checked against the TLV1117LV datasheet in 1.1 (component-selection.md 2.4: 3.215 to 3.385 V). |
+| REQ-14 | The 3.3 V rail comes from a regulator whose dissipation at worst-case load stays inside its package rating with margin. | MUST | A (1.3) | 1.1 worst case: 0.54 W, 34 °C rise in SOT-223 with the OLED on 3.3 V; 0.36 W with the OLED on 5 V (component-selection.md 2.4). Checked in 1.3: calc-power.md 4.4, TJ 74 °C at 40 °C ambient (78 °C with a 5.5 V USB-C source). |
+| REQ-15 | The 3.3 V rail stays within 3.3 V ± 3 % at worst-case load. | MUST | T (4.1) | Tolerance is our own choice; checked against the TLV1117LV datasheet in 1.1, refined in 1.3 (calc-power.md 4.3: 3.210 to 3.390 V). |
 | REQ-16 | Test points exist for GND, 5 V, 3.3 V, CAN TX/RX, RS-485 TX/RX/DE, and MCO (clock out). | MUST | I (1.5, 1.6) | Needed for board-first bring-up (D-12). |
 | REQ-17 | A power LED shows the 3.3 V rail is up. | SHOULD | I (1.3) | |
 | REQ-18 | Both bus connectors are pluggable 3-pin screw terminals: CAN_H / CAN_L / GND and A / B / GND. | MUST | I (1.5) | D-05. |

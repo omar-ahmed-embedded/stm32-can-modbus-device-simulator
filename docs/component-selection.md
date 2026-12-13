@@ -33,7 +33,7 @@ Values from the DigiKey parameter table for F2112CT-ND (2026-12-06):
 | Rmin | 0.15 Ω | Lowest resistance of a new part |
 | R1max | 0.70 Ω | Highest resistance one hour after a trip: after tripping, a polyfuse does not fully return to its new value |
 
-- **Hold current.** Worst-case board current is 275 mA (section 7). Hold current falls with temperature, to roughly 80 % at 50 °C (*typical PTC curve; read the 1206L derating table in task 1.3*), so the hold needed is 0.275 A / 0.8 = 0.34 A. 0.5 A is the first standard value comfortably above that.
+- **Hold current.** Worst-case board current is 275 mA (section 7). Hold current falls with temperature, to roughly 80 % at 50 °C, so the hold needed is 0.275 A / 0.8 = 0.34 A. 0.5 A is the first standard value comfortably above that. Checked in task 1.3 against the Littelfuse 1206L "Temperature Rerating" table: 0.39 A at 50 °C (78 %), 0.31 A at 70 °C, both above 0.275 A (`calc-power.md` section 3).
 - **Voltage drop.** Worst case is a fuse that has tripped once, at R1max: 0.275 A × 0.70 Ω = 0.19 V. Section 2.4 uses this figure.
 - **Vmax 6 V** is above the 5.25 V USB maximum, so the fuse can interrupt a short on VBUS.
 
@@ -47,7 +47,7 @@ The first choice was Diodes AP7361C-33E-13. DigiKey shows **0 in stock**, so the
 
 | Parameter | Value | Our condition | OK? |
 |---|---|---|---|
-| Recommended VIN | 2 to 5.5 V | 4.21 to 5.25 V | Yes. Only 0.25 V margin at the top: VBUS must not exceed 5.5 V for long; USBLC6 clamps fast spikes. |
+| Recommended VIN | 2 to 5.5 V | 4.21 to 5.25 V (USB 2.0); up to 5.5 V from a USB-C charger | Yes. Only 0.25 V margin at the top from a USB 2.0 port, 0 V from a 5.5 V USB-C charger. The USBLC6 clamps ESD only, not steady overvoltage (`calc-power.md` 4.2). |
 | Absolute max VIN | 6 V | | |
 | Dropout, VOUT ≥ 3.3 V, 200 mA | 90 mV typ | allowed 0.91 V (see below) | Yes, even against the 700 mV max quoted at 1 A |
 | Output accuracy | ±1.5 % | | |
@@ -71,9 +71,11 @@ Since the CAN transceiver moved to 3.3 V (section 4.1, D-33), the LDO is the onl
 Output tolerance (REQ-15, ±3 % = 3.20 to 3.40 V):
 
 ```
-3.30 V x (1 - 0.015) - 0.035 V = 3.215 V   >= 3.20 V
-3.30 V x (1 + 0.015) + 0.035 V = 3.385 V   <= 3.40 V   -> inside, on paper
+3.30 V x (1 - 0.015) - 0.035 V - 0.005 V = 3.210 V   >= 3.20 V
+3.30 V x (1 + 0.015) + 0.035 V + 0.005 V = 3.390 V   <= 3.40 V   -> inside, on paper
 ```
+
+Updated in task 1.3 to add line regulation (5 mV) on both sides. The full check, with sources, is in `calc-power.md` 4.3.
 
 Heat, at the highest input and worst-case 3.3 V load (275 mA, section 7, with the OLED on the 3.3 V rail). The fuse drop is ignored here, which overstates the heat slightly: the safe direction.
 
@@ -81,6 +83,8 @@ Heat, at the highest input and worst-case 3.3 V load (275 mA, section 7, with th
 P    = (5.25 V - 3.30 V) x 0.275 A = 0.54 W
 rise = 0.54 W x 62.9 C/W           = 34 C   -> 59 C junction at 25 C room
 ```
+
+The full check, done in task 1.3 at 40 °C ambient (74 °C junction) and with the 5.5 V USB-C case (78 °C), is in `calc-power.md` 4.4.
 
 If the OLED is fed from 5 V instead (decided in task 1.5, section 6), its 90 mA bypasses the LDO: load 185 mA, P = 1.95 V x 0.185 A = 0.36 W, rise 23 °C.
 
@@ -171,7 +175,7 @@ frequency error = 30 + 50 + 5 ppm = 85 ppm = 0.0085 %
 4.40 V - 0.19 V = 4.21 V   <  4.5 V minimum (TCAN1042H, SLLSES7D 7.4)
 ```
 
-That breaks rule 1 of this document (recommended conditions at the worst USB voltage). Asking for a high-power port does not rescue it: USB 2.0 guarantees 4.75 V only at the host's connector, and 4.75 V − 0.19 V = 4.56 V leaves 60 mV before cable drop. A 3.3 V transceiver runs from the regulated rail, which stays at 3.215 V or more for any VBUS from 4.40 V up (section 2.4). So the problem disappears instead of being managed.
+That breaks rule 1 of this document (recommended conditions at the worst USB voltage). Asking for a high-power port does not rescue it: USB 2.0 guarantees 4.75 V only at the host's connector, and 4.75 V − 0.19 V = 4.56 V leaves 60 mV before cable drop. A 3.3 V transceiver runs from the regulated rail, which stays at 3.210 V or more for any VBUS from 4.40 V up (section 2.4). So the problem disappears instead of being managed.
 
 **Does a 3.3 V transceiver still make proper CAN levels?** Yes. The ISO 11898-2 standard asks for a dominant differential voltage of 1.5 to 3 V across 60 Ω, whatever the supply. The TCAN341x datasheet (section 8.3.1) states its differential output meets those limits, "the same limiting values for 5 V supplied CAN transceivers", and its receiver thresholds are the same. So it talks to any 5 V node on the bus.
 
@@ -179,7 +183,7 @@ Values from the TCAN341x datasheet (SLLSFS8A, Rev. A, Nov 2023), section numbers
 
 | Parameter | Value | Our condition |
 |---|---|---|
-| VCC, recommended (5.4) | 3.0 to 3.6 V | 3.215 to 3.385 V (section 2.4): inside |
+| VCC, recommended (5.4) | 3.0 to 3.6 V | 3.210 to 3.390 V (calc-power.md 4.3): inside |
 | VIO, recommended (5.4) | 1.7 to 3.6 V | 3.3 V |
 | ICC dominant, RL = 60 Ω (5.6) | 42 mA typ, 55 mA max | |
 | ICC dominant, RL = 50 Ω (5.6) | 50 mA typ, 60 mA max | |
