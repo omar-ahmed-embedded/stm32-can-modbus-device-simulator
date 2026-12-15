@@ -7,16 +7,17 @@ the schematic adds and the checks against the requirements.
 ## 1. Power path
 
 ```
-USB-C J1 --VBUS--> F1 polyfuse --+5V--> C1, C2 --> U2 TLV1117LV33 --+3V3--> C3, C4, LED1, rest of board
-   |                               |
-   CC1/CC2: R1, R2 (5.1 k to GND)  U3 USBLC6-2 VBUS pin (clamp reference)
-   D+/D-  ------------------------ U3 I/O pins --> USB_DP / USB_DM to the MCU (PA12 / PA11)
+USB-C J1 --VBUS--> F1 polyfuse --VBUS_FUSED--> U6 NCP360 --+5V--> C1, C2 --> U2 TLV1117LV33 --+3V3--> C3, C4, LED1, rest of board
+   |                               |                          |
+   CC1/CC2: R1, R2 (5.1 k to GND)  C5 1 uF 25 V               U3 USBLC6-2 VBUS pin (clamp reference)
+   D+/D-  ---------------------------------------------------- U3 I/O pins --> USB_DP / USB_DM to the MCU (PA12 / PA11)
 ```
 
 | Net | What it is | Fed by |
 |---|---|---|
 | VBUS | Raw 5 V from the plug, before the fuse | USB host or charger |
-| +5V | 5 V after the polyfuse | F1 |
+| VBUS_FUSED | After the polyfuse, before the overvoltage switch (task 1.3a) | F1 |
+| +5V | Protected 5 V after the overvoltage switch | U6 OUT |
 | +3V3 | Regulated 3.3 V rail for the whole board | U2 |
 | GND | Ground, also the connector shield | USB host |
 | USB_DP / USB_DM | USB 2.0 data pair | Joined A6/B6 and A7/B7 |
@@ -58,10 +59,10 @@ R1max = 0.70 ohm
 drop  = 0.275 A x 0.70 ohm = 0.1925 V
 ```
 
-The other documents write this as 0.19 V (and the regulator input as 4.21 V). That rounding is
+Some documents write this as 0.19 V (and, before task 1.3a, the regulator input as 4.21 V). That rounding is
 2.5 mV on the optimistic side; section 4.1 uses the exact value, and no margin changes.
 
-A new fuse (Rmin 0.15 Ω) drops 0.04 V. TP1 (VBUS) minus TP2 (+5V) measures the real drop.
+A new fuse (Rmin 0.15 Ω) drops 0.04 V. Since task 1.3a, TP1 (VBUS) minus TP2 (+5V) measures F1 and U6 together (section 11.4).
 
 **Interrupt rating**: Vmax 6 V > 5.25 V USB 2.0 maximum, and > 5.5 V, the most a USB-C source may supply (section 4.2).
 
@@ -71,15 +72,21 @@ Datasheet: TI SBVS160C (revised January 2023).
 
 ### 4.1 Dropout headroom at the lowest input
 
+Redone in task 1.3a with the overvoltage switch U6 in the chain (section 11):
+
 ```
-VBUS min (USB 2.0, low-power port)   4.40 V
+VBUS min (USB 2.0, low-power port)   4.40   V
 - F1 drop (section 3)                0.1925 V
-= U2 input                           4.2075 V
-- output                             3.30 V
-= headroom                           0.9075 V
+- U6 drop (section 11.4)             0.110  V
+= U2 input                           4.0975 V
+- output                             3.30   V
+= headroom                           0.7975 V
 Dropout, VOUT >= 3.3 V (6.5):        90 mV typ at 200 mA, 700 mV max at 1 A
-0.9075 V > 0.70 V                    -> regulates with the worst-case part at full rated current
+0.7975 V > 0.70 V                    -> regulates with the worst-case part at full rated current
 ```
+
+The margin is 97.5 mV against a dropout figure that is itself pessimistic: 700 mV is the maximum
+at 1 A, and we draw 275 mA. The lowest +5V is now 4.10 V (was 4.21 V before task 1.3a).
 
 ### 4.2 Input voltage at the top
 
@@ -94,11 +101,10 @@ With a USB-C charger at the very top of its range, U2's input sits exactly at it
 maximum, still 0.5 V under the absolute maximum. The fuse drop (0.04 V new) gives a little real
 margin. Acceptable for a bench board; task 4.1 measures VBUS on the chargers actually used.
 
-Above 5.5 V nothing on the board protects U2. U3 handles short ESD pulses only: its breakdown
-starts at 6 V minimum (DS4260 Table 2), which is the same as U2's 6 V absolute maximum, so U3
-cannot hold U2 below that limit. A supply that stays above about 6 V may damage U2 and U3; F1
-only limits the current once it trips (1 A, after seconds), so nothing burns up. Real
-overvoltage protection would need an extra circuit, left out for rev A (bench board).
+Above 5.5 V the overvoltage switch U6 takes over (task 1.3a, section 11): it opens somewhere
+between 5.43 and 5.9 V, so U2 never sees more than 5.9 V steady, under its 6 V absolute maximum.
+U3 alone could not do this: its breakdown starts at 6 V minimum (DS4260 Table 2), the same as
+U2's limit, and it handles short ESD pulses only.
 
 ### 4.3 Output tolerance (REQ-15: 3.3 V ± 3 % = 3.20 to 3.40 V)
 
@@ -171,14 +177,20 @@ and 10 V ≥ 1.5 × 3.3 V = 5 V.
 
 ## 5. Capacitance on VBUS (REQ-12: ≤ 10 µF)
 
-The fuse adds only 0.15 Ω, so it does not limit the plug-in current spike. Everything on VBUS
-and +5V counts.
+The fuse adds only 0.15 Ω, so it does not limit the plug-in current spike. Since task 1.3a, C5
+sits directly on the input (VBUS_FUSED). C1 and C2 sit behind U6, which switches on typically 4 ms (at most 15 ms) after
+plug-in through an internal soft start (NCP360/D Figure 2), so they arguably no longer count. We
+count them anyway (the strict reading):
 
 ```
-nominal              C1 + C2 = 4.7 uF + 1.0 uF = 5.7 uF
-+20 % tolerance      5.7 uF x 1.2              = 6.84 uF  <= 10 uF  -> met
-remaining budget     10 - 6.84                 = 3.16 uF
+nominal              C5 + C1 + C2 = 1.0 + 4.7 + 1.0 uF = 6.7 uF
++20 % tolerance      6.7 uF x 1.2                      = 8.04 uF  <= 10 uF  -> met
+remaining budget     10 - 8.04                         = 1.96 uF
+input only           C5 x 1.2                          = 1.2 uF
 ```
+
+The C1 sizing below was done in task 1.3, before C5 existed; with C5 the 6.8 µF option would no
+longer fit ((1.0 + 6.8 + 1.0) uF x 1.2 = 10.56 uF), which confirms the 4.7 µF choice.
 
 The +20 % is *our own choice*: ±20 % (M) and ±10 % (K) are the usual tolerances for X5R/X7R
 ceramics, and taking the wider one covers whichever part task 1.7 picks.
@@ -216,12 +228,9 @@ Datasheet: ST DS4260 Rev 7.
 - **D+/D−** run through the two channels: the connector side on pins 1 and 3, the MCU side on
   pins 6 and 4. Both sides carry the same net name (USB_DM, USB_DP), so the connection does not
   depend on the chip's internal link between its two I/O1 pins (and its two I/O2 pins).
-- **VBUS pin on +5V, after the fuse.** U3 is an ESD clamp, not overvoltage protection. If a
-  faulty supply holds VBUS above about 6 V, the clamp conducts continuously; behind the fuse,
-  F1 limits that current and trips (1 A, after seconds), so nothing burns up. In front of the
-  fuse, nothing would limit it. U2 and U3 may still be damaged before F1 trips: U3's 6 V
-  breakdown equals U2's 6 V absolute maximum (section 4.2). DS4260 gives no continuous-current
-  rating for U3.
+- **VBUS pin on +5V, behind F1 and U6.** U3 is an ESD clamp, not overvoltage protection, and
+  DS4260 gives no continuous-current rating for it. Since task 1.3a a steady overvoltage is
+  stopped by U6 before it reaches +5V (section 11), so U3 only sees short ESD pulses there.
 - Layout (datasheet section 2.3): U3 as close as possible to J1, with short tracks to the data
   lines, to +5V and to the GND plane.
 
@@ -244,8 +253,11 @@ Charge of an IEC 61000-4-2 pulse (human-body model: 150 pF, 330 Ω), spread onto
 - The calculation assumes the charge spreads instantly. The first nanoseconds pass through track
   and capacitor inductance; U3 catches that edge. Layout: C1, C2 and U3 pin 5 close together, short
   GND connections (task 1.8).
+- Since task 1.3a the pulse first meets C5 and U6's input (NCP360 rated IEC 61000-4-2 level 4,
+  8 kV contact / 15 kV air, with ≥ 1 µF on IN), then passes U6's closed switch onto +5V. C5 adds
+  1 µF to the charge-spreading capacitance, so the table above stays a worst case.
 - A steady overvoltage is a different fault: F1 reacts to current, not voltage, so a 9 V supply
-  with the normal 0.28 A load does not trip it (section 4.2).
+  with the normal 0.28 A load does not trip it. U6 handles it (section 11).
 
 ## 7. USB data lines
 
@@ -267,8 +279,8 @@ same rule as the other LEDs (`component-selection.md` 6.2).
 
 | Ref | Net | Use |
 |---|---|---|
-| TP1 | VBUS | Input voltage; TP1 − TP2 = fuse drop |
-| TP2 | +5V | Regulator input |
+| TP1 | VBUS | Input voltage; TP1 − TP2 = F1 + U6 drop |
+| TP2 | +5V | Regulator input (U6 output) |
 | TP3 | +3V3 | Rail voltage and ripple (REQ-15) |
 | TP4 | GND | Probe ground |
 
@@ -280,7 +292,164 @@ interface sheet.
 | Measurement | Expected | Limit |
 |---|---|---|
 | TP3 at no load and at full load | 3.30 V | 3.20 to 3.40 V (REQ-15) |
-| TP1 − TP2 at full load | 0.04 to 0.19 V | ≤ 0.20 V (0.1925 V worst case, rounded up) |
+| TP1 − TP2 at full load | 0.07 to 0.30 V (F1 + U6) | ≤ 0.31 V (0.3025 V worst case, rounded up) |
+| VBUS on each charger and PC port used | 4.75 to 5.25 V | < 5.43 V, or U6 may trip (D-43) |
+| TP2 after plug-in, scope on TP1 and TP2 | +5V follows typically 4 ms, at most 15 ms, after VBUS | U6 start-up delay (section 11.6) |
 | U2 tab temperature at full load | below 80 °C | TJ ≤ 125 °C |
 | VBUS current, worst case | ≤ 275 mA | 300 mA (REQ-11) |
 | VBUS current spike at plug-in | record | see section 5 |
+
+## 11. Overvoltage switch U6: onsemi NCP360SNT1G (task 1.3a, D-43)
+
+Datasheet: onsemi NCP360/D Rev. 11, April 2025 (`docs/datasheets/onsemi-NCP360-D.pdf`).
+
+U6 sits in series between F1 and +5V. Inside: a PMOS transistor used as an on/off switch, and
+comparators for an upper (OVLO) and a lower (UVLO) input threshold. Between the two, the switch
+is closed; outside, it is open.
+
+```
+input:   0 V ....... ~3 V ..................... OVLO ........ 20 V
+switch:  open        |------- closed ----------|   open
+                     UVLO                      OVLO
+              (2.85-3.15 V)              (5.43-5.9 V)
+```
+
+Each chip has one OVLO somewhere between the min and max values (manufacturing spread). The
+protection side is checked with the highest chip, the false-trip side with the lowest.
+
+### 11.1 Why a series switch and not a TVS
+
+```
+highest legal input (USB-C vSafe5V, verify in the Type-C spec)   5.5 V
+U2 absolute maximum (TI SBVS160C 6.1), U3 breakdown (DS4260)      6.0 V
+window                                                            0.5 V
+```
+
+A 5 V TVS diode (e.g. SMBJ5.0A) has a 5 V standoff, starts to break down at about 6.4 V and clamps
+at about 9 V at full surge current: entirely above the 6.0 V limit. Clamping a steady supply would
+also mean absorbing its whole current. A series switch does not absorb anything: it just opens.
+
+### 11.2 Variant choice and the top threshold (Electrical Characteristics, page 5)
+
+| Variant | OVLO min | OVLO max | Max < 6.0 V? | Status (page 11) |
+|---|---|---|---|---|
+| NCP360**SN**T1G | 5.43 V | 5.90 V | yes | Active |
+| NCP360SNAET1G | 6.00 V | 6.50 V | no | Active |
+| NCP360SNAF / SNAI | 6.75 / 7.0 V | 7.4 V | no | Discontinued |
+
+```
+OVLO max                        5.90 V
+U2 absolute max, U3 breakdown   6.00 V
+margin                          0.10 V
+```
+
+OVLO hysteresis 50 / 100 / 125 mV (page 5): after a trip, the switch closes again only once the
+input is that much below the chip's OVLO.
+
+### 11.3 The bottom threshold: false trips (D-43)
+
+```
+OVLO min                              5.43 V
+USB 2.0 port max                      5.25 V   -> 0.18 V margin, never trips
+USB-C source max (vSafe5V, verify)    5.50 V   -> 0.07 V ABOVE OVLO min
+```
+
+A USB-C charger at 5.43-5.5 V can trip a chip whose OVLO sits at the bottom of its spread. The
+result is harmless: the board does not start (LED1 off). Chargers usually sit at 5.0-5.2 V; task
+4.1 measures VBUS on the supplies actually used. It is the price of the 6.0 V limit: no variant has
+OVLO min above 5.5 V and OVLO max below 6.0 V.
+
+### 11.4 Voltage drop (page 5, "Vin versus Vout Dropout")
+
+The datasheet gives the drop at 5 V input and 500 mA, over -40 to +85 C: 105 mV typ, 200 mV max.
+
+```
+RDS(on) max = 200 mV / 500 mA = 0.40 ohm
+RDS(on) typ = 105 mV / 500 mA = 0.21 ohm
+drop at 275 mA, worst case = 0.275 A x 0.40 ohm = 0.110 V
+drop at 275 mA, typical    = 0.275 A x 0.21 ohm = 0.058 V
+TP1 - TP2 (F1 + U6), worst case = 0.1925 V + 0.110 V = 0.3025 V
+TP1 - TP2, new fuse, typical U6 = 0.04 V + 0.058 V   = 0.10 V
+```
+
+The dropout headroom with this drop is in section 4.1: 0.7975 V > 0.70 V.
+
+### 11.5 Heat and current (Maximum Ratings, page 4; PCB notes, page 9)
+
+```
+P     = I^2 x RDS(on) = (0.275 A)^2 x 0.40 ohm = 0.030 W
+RthJA = 305 C/W   (TSOP-5, minimum PCB copper: the worst case)
+rise  = 0.030 W x 305 C/W = 9.2 C
+TJ    = 40 C ambient + 9.2 C = 49 C   < 150 C (TJ max, page 4)
+current: 275 mA < 500 mA DC allowed at 305 C/W (page 9), < 600 mA max   -> margin 1.8
+```
+
+A short on +5V is the one case above 600 mA: F1 trips for sure only at 1 A, so between 0.6 and
+1 A U6 runs above its rating until F1 trips. U6's thermal shutdown at 150 C (page 5) limits it;
+the datasheet shows a direct output short in Figure 15. Recorded as a limit, not a design error.
+
+### 11.6 Timing (page 5, Figures 3 and 4)
+
+| Event | Time | What it means here |
+|---|---|---|
+| Start-up delay (input valid -> output on) | 4 ms typ, 15 ms max | +5V appears typically 4 ms, at most 15 ms, after plug-in (no minimum given). A 9-20 V supply plugged in keeps the input above OVLO, so the switch never closes |
+| Turn-off (input > OVLO -> output < 0.3 V) | 0.8 us typ, 1.5 us max | Reaction to a supply that is running and then rises |
+
+**The one gap: a running supply that jumps up.** With the switch closed, the input has to charge
+C1 + C2 through the switch, so +5V lags behind the input (RC low-pass filter). For this check a
+**low** resistance and a **small** capacitance are the worst case, because they filter less:
+
+| Value | Worst case for this check | Why |
+|---|---|---|
+| RDS(on) | 0.19 ohm (cold, about -40 C, read from Figure 16 on page 8; the datasheet gives no minimum; 0.21 ohm typical at 25 C) | Less R = +5V follows the input faster |
+| C1 + C2 | 3.0 uF (C1 about half of 4.7 uF after DC-bias loss at 5 V, the same estimate as section 6.1; C2 about 1 uF) | Less C = same |
+
+```
+tau, worst case     = 0.19 ohm x 3.0 uF = 0.57 us   (well below the 1.5 us turn-off time)
+corner              = 1 / (2 x pi x 0.57 us) = ~280 kHz
+tau, max R, nominal = 0.40 ohm x 5.7 uF = 2.3 us    (for comparison)
+```
+
++5V rise for a ramp of slope s into the RC: dV = s x (t - tau x (1 - e^(-t/tau))), where t is the
+time from the start of the rise until the switch is open (time to reach OVLO 5.9 V, plus 1.5 us).
+
+| Supply rise (start level) | +5V peak, worst case (0.19 ohm, 3.0 uF) | +5V peak, 0.40 ohm, 5.7 uF |
+|---|---|---|
+| ~0.03 V/us, USB-PD voltage change (*unsure: verify vSrcSlewPos in the USB PD spec*), from 5.85 V | 5.93 V | 5.89 V |
+| 1 V/us from a normal 5.0 V | 6.84 V | 5.92 V |
+| 1 V/us from 5.85 V | 6.87 V | 6.28 V |
+
+The limit, found by solving the same formula for a 6.0 V peak at worst case: 0.1075 V/us from
+5.0 V, 0.1055 V/us from 5.85 V, rounded **down** to **about 0.1 V/us** (down is the safe direction
+for a limit). A rise slower than that stays under 6.0 V from any starting level. A USB-PD voltage
+change, if 0.03 V/us is right, is about 3 times slower.
+
+So: a supply that steps up by about 1 V/us or faster, **from any normal level**, can put up to
+about 0.9 V over 6.0 V on +5V for about a microsecond before U6 opens. F1's resistance and the
+cable inductance slow the rise further (not counted). U3 starts clamping at 6.0 V, which is its
+job for short pulses. U2's 6.0 V is an absolute maximum for steady voltage; the datasheet does
+not promise survival of a 1 us excursion, nor rule it out. Accepted as the remaining risk for a
+bench board (D-43).
+
+### 11.7 Pins and the input capacitor (pin table, page 2; application notes, page 9)
+
+| Pin | Name | Net | Why |
+|---|---|---|---|
+| 1 | IN | VBUS_FUSED | After F1 |
+| 2 | GND | GND | 25-85 uA supply current only |
+| 3 | EN | GND | High = output off; GND = always on. An MCU pin would be pointless: the MCU is unpowered whenever U6 is off |
+| 4 | FLAG | no-connect | Open drain, low on a fault. Nothing can read it on a fault (+3V3 gone). Not used for an LED: FLAG is rated 7 V max (page 4), an LED pulled up to a 12-20 V input would exceed it before FLAG pulls low (2 us max, page 5) |
+| 5 | OUT | +5V | Protected output |
+
+```
+C5 = 1 uF X7R 0805, 25 V
+required: >= 1 uF low-ESR ceramic between IN and GND (page 2); also part of the ESD rating (page 1)
+25 V >= 20 V        highest input on a fault (IN abs max 21 V)
+25 V >= 1.5 x 5.25 V = 7.9 V   (our derating rule in normal operation)
+output: >= 1 uF required (page 2) -> C2 (1 uF) and C1 (4.7 uF) on +5V already meet it
+```
+
+onsemi's own application circuit uses 1 uF 25 V X5R on both sides (Figure 1).
+
+Layout (task 1.8): C5 next to U6 pin 1 with a short GND return; U6 between F1 and C1/C2 on the
+input path. Heat is negligible (11.5), so no copper area is needed for U6.

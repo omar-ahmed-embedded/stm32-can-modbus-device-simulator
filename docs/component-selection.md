@@ -47,9 +47,9 @@ The first choice was Diodes AP7361C-33E-13. DigiKey shows **0 in stock**, so the
 
 | Parameter | Value | Our condition | OK? |
 |---|---|---|---|
-| Recommended VIN | 2 to 5.5 V | 4.21 to 5.25 V (USB 2.0); up to 5.5 V from a USB-C charger | Yes. Only 0.25 V margin at the top from a USB 2.0 port, 0 V from a 5.5 V USB-C charger. The USBLC6 clamps ESD only, not steady overvoltage (`calc-power.md` 4.2). |
-| Absolute max VIN | 6 V | | |
-| Dropout, VOUT ≥ 3.3 V, 200 mA | 90 mV typ | allowed 0.91 V (see below) | Yes, even against the 700 mV max quoted at 1 A |
+| Recommended VIN | 2 to 5.5 V | 4.10 to 5.25 V (USB 2.0); up to 5.5 V from a USB-C charger | Yes. Only 0.25 V margin at the top from a USB 2.0 port, 0 V from a 5.5 V USB-C charger. |
+| Absolute max VIN | 6 V | never above 5.9 V steady: the overvoltage switch U6 opens above that (section 2.5, task 1.3a) | Yes |
+| Dropout, VOUT ≥ 3.3 V, 200 mA | 90 mV typ | allowed 0.7975 V (see below) | Yes, even against the 700 mV max quoted at 1 A |
 | Output accuracy | ±1.5 % | | |
 | Load regulation, 0 to 1 A | 35 mV max | | |
 | Quiescent current | 100 µA max | | |
@@ -59,11 +59,12 @@ The first choice was Diodes AP7361C-33E-13. DigiKey shows **0 in stock**, so the
 Dropout headroom at the lowest input:
 
 ```
-VBUS min (USB 2.0, low-power port)  4.40 V
-- polyfuse drop (R1max, 2.2)        0.19 V   (0.275 A x 0.70 ohm)
-= LDO input                         4.21 V
-- output                            3.30 V
-= headroom                          0.91 V   >  0.70 V (max dropout at 1 A)  -> regulates
+VBUS min (USB 2.0, low-power port)  4.40   V
+- polyfuse drop (R1max, 2.2)        0.1925 V   (0.275 A x 0.70 ohm)
+- U6 overvoltage switch (2.5)       0.110  V   (0.275 A x 0.40 ohm, added in task 1.3a)
+= LDO input                         4.0975 V
+- output                            3.30   V
+= headroom                          0.7975 V   >  0.70 V (max dropout at 1 A)  -> regulates
 ```
 
 Since the CAN transceiver moved to 3.3 V (section 4.1, D-33), the LDO is the only part fed from VBUS (apart from the OLED if task 1.5 puts it on 5 V, which accepts down to 3 V). So the low end of the USB range only has to satisfy this one sum.
@@ -88,8 +89,31 @@ The full check, done in task 1.3 at 40 °C ambient (74 °C junction) and with th
 
 If the OLED is fed from 5 V instead (decided in task 1.5, section 6), its 90 mA bypasses the LDO: load 185 mA, P = 1.95 V x 0.185 A = 0.36 W, rise 23 °C.
 
-- **Rejected:** AMS1117-3.3 (about 1 V dropout: no headroom at 4.21 V input, and needs an ESR-tolerant output capacitor); SOT-23-5 LDOs such as AP2112K (about 250 °C/W: 0.54 W gives a 135 °C rise).
+- **Rejected:** AMS1117-3.3 (about 1 V dropout: no headroom at 4.10 V input (4.21 V before task 1.3a), and needs an ESR-tolerant output capacitor); SOT-23-5 LDOs such as AP2112K (about 250 °C/W: 0.54 W gives a 135 °C rise).
 - **Note for task 1.3:** SOT-223 regulators do not all share one pin order. If the AP7361C is swapped back in, check its pinout against the TLV1117LV footprint first.
+
+### 2.5 Overvoltage switch: onsemi NCP360SNT1G (task 1.3a, D-43)
+
+- **Needs:** keep a steady overvoltage (a faulty 9–20 V supply) away from U2 (6.0 V absolute maximum) and U3 (6.0 V breakdown). The polyfuse only reacts to current, and a TVS can't work in the 0.5 V window between the 5.5 V USB-C maximum and 6.0 V. Series switch, leaded package, in stock.
+- **Choice:** NCP360SNT1G, TSOP-5 (case 483: 3.0 × 1.5 mm, 0.95 mm pitch, same size as SOT-23-5). Internal PMOS switch, OVLO and UVLO comparators, soft start, thermal shutdown. Values from onsemi NCP360/D Rev. 11 (April 2025):
+
+| Parameter | Value (source) | Our condition | OK? |
+|---|---|---|---|
+| OVLO, SN variant | 5.43 / 5.675 / 5.9 V min/typ/max (Electrical Characteristics, p. 5) | max must be < 6.0 V (U2, U3) | Yes, 0.10 V margin |
+| OVLO min vs USB | 5.43 V | USB 2.0 max 5.25 V; USB-C max 5.5 V | USB 2.0 yes; a USB-C charger at 5.43–5.5 V can trip a low chip (D-43) |
+| UVLO | 2.85 / 3.0 / 3.15 V (p. 5) | lowest input 4.40 V | Yes |
+| IN maximum | 21 V absolute, protects up to 20 V (p. 1, p. 4) | 9–20 V faults | Yes |
+| Drop | 105 mV typ, 200 mV max at 500 mA (p. 5) → 0.40 Ω max | 0.275 A × 0.40 Ω = 0.11 V | Yes, headroom 0.7975 V (2.4) |
+| Current | 600 mA max; 500 mA DC at 305 °C/W (p. 4, p. 9) | 275 mA | Yes, margin 1.8 |
+| RθJA, TSOP-5 | 305 °C/W, minimum copper (p. 4) | 0.030 W → 9 °C rise | Yes |
+| Turn-off time | 1.5 µs max (p. 5) | | |
+| Start-up delay | 4 / 15 ms typ/max (p. 5) | board starts typically 4 ms, at most 15 ms, after plug-in | Yes |
+| EN | high = output off, 170 nA leakage (p. 2, p. 9) | tied to GND | |
+| FLAG | open drain, 7 V max (p. 4) | not used, no-connect | |
+| Input capacitor | 1 µF low-ESR ceramic required (p. 2) | C5, 1 µF 25 V X7R | |
+
+- **Stock:** DigiKey NCP360SNT1GOSCT-ND, 41,918 in stock, €1.29 at qty 1, Active, 2026-12-14 (read from a DigiKey search-page summary; confirm on the live page in task 1.7).
+- **Rejected:** NCP360SNAET1G (OVLO max 6.5 V, above 6.0 V); NCP360SNAF/SNAI (discontinued, OVLO 7 V); NCP360MU (UDFN, not hand-solderable); a 5 V TVS diode (clamps at about 9 V, burns up on a steady fault).
 
 ## 3. MCU core
 

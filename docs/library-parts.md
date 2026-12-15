@@ -36,6 +36,7 @@ Tool versions: KiCad 10.0.8. Checks done 2026-12-12.
 | F1 | 1206L050YR | `Polyfuse_1206L050` | `Fuse_1206_3216Metric_Pad1.42x1.75mm_HandSolder` | `Fuse_1206_3216Metric.step` | KiCad `Device:Polyfuse` |
 | J1 | USB4085-GF-A | `USB4085-GF-A` | `USB_C_Receptacle_GCT_USB4085` | `USB_C_Receptacle_GCT_USB4085.step` | KiCad `Connector:USB_C_Receptacle_USB2.0_16P`; pins un-stacked and shell pads renumbered S1-S4 (task 1.3) |
 | U3 | USBLC6-2SC6 | `USBLC6-2SC6` | `SOT-23-6_Handsoldering` | `SOT-23-6.step` | KiCad `Power_Protection:USBLC6-2SC6` (flattened from `USBLC6-2P6`) |
+| U6 | NCP360SNT1G | `NCP360SN` | `SOT-23-5_HandSoldering` | `SOT-23-5.step` | KiCad has no NCP360. Symbol drawn for this project with the same pin layout as KiCad `Power_Protection:NCP361SN` (sister part, identical TSOP-5 pinout); footprint and model KiCad `Package_TO_SOT_SMD` (task 1.3a) |
 | U4 | TCAN3413DR | `TCAN3413DR` | `SOIC-8_3.9x4.9mm_P1.27mm` | `SOIC-8_3.9x4.9mm_P1.27mm.step` | Symbol drawn for this project; footprint KiCad |
 | D1 | VCAN36A2-03SHE3A18 | `VCAN36A2-03S` | `SOT-23_Handsoldering` | `SOT-23.step` | KiCad `Device:D_TVS_Dual_AAC` |
 | U5 | THVD1410DR | `THVD1410DR` | `SOIC-8_3.9x4.9mm_P1.27mm` | `SOIC-8_3.9x4.9mm_P1.27mm.step` | KiCad `Interface_UART:THVD1450D` (flattened from `MAX481E`) |
@@ -67,6 +68,7 @@ Pad sizes are copper sizes in mm.
 | 1206L050 polyfuse | 2 pins, non-polarised. | Generic 1206 (3216) hand-solder pads 1.425 x 1.75 at +/-1.4875, so copper from 0.775 to 2.2 mm from centre (gap 1.55 mm, outer span 4.4 mm). Littelfuse 1206L datasheet (rev. 02/26/24, page 4, "Pad Layout"): pads 1.00 x 1.80, gap 1.80, so copper from 0.9 to 1.9 mm. Ours covers it lengthwise and is 0.05 mm less tall (1.75 vs 1.80), negligible. | pass |
 | USB4085-GF-A | 16 contacts A1-A12/B1-B12 (USB 2.0 subset) + 4 shell tabs S1-S4, numbering matches GCT drawing. Every contact is its own visible pin: VBUS A4/A9/B4/B9 and GND A1/A12/B1/B12 no longer stacked or hidden. | GCT drawing sheets 1-2: pitch 0.85, rows 1.35 apart, pin drill 0.40 (KiCad pad 0.7, GCT recommends 0.65), shell slots 0.6 x 2.1 and 0.6 x 1.4 (pads 0.9 x 2.4 / 0.9 x 1.7). | pass |
 | USBLC6-2SC6 | 1 and 6 I/O1, 2 GND, 3 and 4 I/O2, 5 VBUS: matches ST datasheet. | SOT-23-6 hand-solder: pitch 0.95, pads 1.56 x 0.65, pin 1 top-left. | pass |
+| NCP360SNT1G | 1 IN (power in), 2 GND (power in), 3 ~{EN} (input), 4 ~{FLAG} (open collector), 5 OUT (power out): matches onsemi NCP360/D Rev. 11, TSOP-5 pin table (page 2). EN and FLAG carry an overbar because both are active low (EN low = on, FLAG low = fault); the page 2 pin table writes them without it, the page 5 table with it. All 5 pins visible, none stacked. | onsemi case 483 (page 12): body 2.85-3.15 x 1.35-1.65 mm, lead span E 2.50-3.00, lead width 0.25-0.50, pitch 0.95; recommended land 0.70 x 1.00 pads, rows 2.40 apart (copper 0.70-1.70 mm from centre). KiCad `SOT-23-5_HandSoldering`: pads 1.56 x 0.65 at +/-1.35 (copper 0.57-2.13 mm from centre), so it covers the recommended land lengthwise and reaches 0.43 mm further out for the iron; 0.65 mm wide vs 0.70 recommended, still above the 0.50 mm lead. Pad order 1-2-3 on one side, 4 opposite 3, 5 opposite 1, as on the case 483 top view. KiCad's own `Package_SO:TSOP-5_1.65x3.05mm_P0.95mm` was not used: its pads (0.70 x 0.51 at +/-1.16) are shorter than onsemi's land and it is no hand-solder variant. | pass |
 | TCAN3413DR | 1 TXD, 2 GND, 3 VCC, 4 RXD, 5 VIO, 6 CANL, 7 CANH, 8 STB: drawn from TI Table 4-1 and read back. | SOIC-8 (TI D package, 4.9 x 6.0 mm): pitch 1.27, pads 1.95 x 0.6 at +/-2.475, so copper from 1.5 to 3.45 mm from centre; lead tips at 3.0 mm (6.0 mm typical span), leaving 0.45 mm of pad beyond the tip for the iron; 0.35 mm with the widest part (6.2 mm span, tip at 3.1 mm). | pass |
 | VCAN36A2-03S | Pins 1 and 2 = lines, pin 3 = common (GND); bidirectional symmetrical diodes, same as `D_TVS_Dual_AAC`. | SOT-23 hand-solder: pins 1/2 on one side at 0.95 pitch, pin 3 opposite, pads 1.9 x 0.8. | pass |
 | THVD1410DR | 1 RO, 2 /RE, 3 DE, 4 DI, 5 GND, 6 A, 7 B, 8 VCC: matches TI datasheet. | Same SOIC-8 footprint as U4. | pass |
@@ -99,6 +101,14 @@ Project rule: every footprint pad has its own visible symbol pin, with no hidden
 | U2 footprint | `SOT-223-3_TabPin2`, tab pad numbered `2` | `SOT-223-3_TabPin4`, tab pad numbered `4` | Same reason; renamed so the name says which pin the tab is |
 
 Checked after the change: ERC, a netlist export (all 20 J1 pads and all 4 U2 pads on their nets) and a test "Update PCB from Schematic" (52 of 52 pads bound).
+
+## Additions (task 1.3a)
+
+- `NCP360SN` symbol added with the KiCad MCP `add_symbol` tool; `SOT-23-5_HandSoldering.kicad_mod` and
+  `SOT-23-5.step` copied from KiCad 10.0.8, 3D path rewritten to `${KIPRJMOD}/lib/3d/SOT-23-5.step`.
+- Checked: ERC (0 violations), netlist export (U6 pins 1-5 on VBUS_FUSED, GND, GND, unconnected, +5V),
+  and "Update PCB from Schematic" on a scratch copy of `hardware/` (18 footprints added, 59 pads bound,
+  none skipped).
 
 ## Open items
 
