@@ -77,8 +77,8 @@
 		)
 	)
 	(sheet
-		(at 62.23 68.58)
-		(size 30.48 19.05)
+		(at 76.2 38.1)
+		(size 30.48 55.88)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -93,7 +93,7 @@
 		)
 		(uuid "c6715f9d-7b03-4dfe-8773-e935ed8c1c03")
 		(property "Sheetname" "MCU"
-			(at 62.23 67.8684 0)
+			(at 76.2 37.3884 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -104,7 +104,7 @@
 			)
 		)
 		(property "Sheetfile" "mcu.kicad_sch"
-			(at 62.23 88.2146 0)
+			(at 76.2 94.5646 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -112,6 +112,226 @@
 					(size 1.27 1.27)
 				)
 				(justify left top)
+			)
+		)
+		(pin "USB_DP" bidirectional
+			(at 76.2 40.64 180)
+			(uuid "6bffe624-e0d2-4dd8-b3de-d9ebd296f73d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "USB_DM" bidirectional
+			(at 76.2 43.18 180)
+			(uuid "877ce828-ae4d-40ec-bc94-684ebf860324")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "CAN_TX" output
+			(at 106.68 40.64 0)
+			(uuid "dcc93cba-3755-4631-b2f5-a2472113d82d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "CAN_RX" input
+			(at 106.68 43.18 0)
+			(uuid "5477ee75-a7bc-4851-b5c2-6fa5f99b5dfb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "CAN_STB" output
+			(at 106.68 45.72 0)
+			(uuid "3545ebbf-3630-4c76-8881-194eea0d144c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "RS485_TX" output
+			(at 106.68 48.26 0)
+			(uuid "9d8075a4-f365-47a4-a72d-8b24627326a0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "RS485_RX" input
+			(at 106.68 50.8 0)
+			(uuid "86d81c3f-1e8a-4ed4-a014-4791ce64cd64")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "RS485_DE" output
+			(at 106.68 53.34 0)
+			(uuid "32a3703b-3946-46a4-bed9-5983cbf26a0f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "OLED_SCK" output
+			(at 106.68 55.88 0)
+			(uuid "a95c42ab-ffc3-4437-b136-2189876597e4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "OLED_MOSI" output
+			(at 106.68 58.42 0)
+			(uuid "a7ed0b6c-7f2d-4f9f-b588-8c5c5b45eddc")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "OLED_CS" output
+			(at 106.68 60.96 0)
+			(uuid "cb419be8-62b0-4680-9230-cbeef902d14e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "OLED_DC" output
+			(at 106.68 63.5 0)
+			(uuid "a3a6c5db-20b2-4ee6-aee4-9fe648431bb3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "OLED_RES" output
+			(at 106.68 66.04 0)
+			(uuid "496ba5d4-e3e4-4819-ac5a-c1e8e10d521c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "ENC_A" input
+			(at 106.68 68.58 0)
+			(uuid "b532b753-5b24-4486-a47e-2dab891654f2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "ENC_B" input
+			(at 106.68 71.12 0)
+			(uuid "d155d8a6-d2c4-42f7-a286-e64f47594659")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "ENC_SW" input
+			(at 106.68 73.66 0)
+			(uuid "459a3ab0-6eac-413a-a71e-8a59d1d9ca3f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "LED_HEARTBEAT" output
+			(at 106.68 76.2 0)
+			(uuid "4990e545-8470-406e-80f1-b704f1c481a7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "LED_CAN" output
+			(at 106.68 78.74 0)
+			(uuid "ff229b0c-d912-421a-8ade-359cc55b3306")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "LED_MODBUS" output
+			(at 106.68 81.28 0)
+			(uuid "74af2dd4-08f0-49ce-a099-3dc2af6d1a86")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "LED_FAULT" output
+			(at 106.68 83.82 0)
+			(uuid "066a3b66-d774-48e6-9716-035f1c23b1f4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "DBG0" output
+			(at 106.68 86.36 0)
+			(uuid "842b328e-c40d-42cd-b9c3-ba72d4d01fa4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "DBG1" output
+			(at 106.68 88.9 0)
+			(uuid "a7098a73-b11a-4268-af2b-1c2d44da17b4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 		(instances
@@ -122,6 +342,292 @@
 			)
 		)
 	)
+	(symbol_instances
+		(path "/9eb7e354-d4d7-4704-bc5a-32fcdf45236a/c6715f9d-7b03-4dfe-8773-e935ed8c1c03/592ba080-eba5-49aa-a556-b32bb10d1e23"
+			(reference "U1")
+			(unit 1)
+			(value "STM32G474RET6")
+			(footprint "simulator:LQFP-64_10x10mm_P0.5mm")
+		)
+		(path "/9eb7e354-d4d7-4704-bc5a-32fcdf45236a/c6715f9d-7b03-4dfe-8773-e935ed8c1c03/82c1e934-0c81-47fd-88cd-adbde9ee7000"
+			(reference "C6")
+			(unit 1)
+			(value "100nF")
+			(footprint "simulator:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder")
+		)
+		(path "/9eb7e354-d4d7-4704-bc5a-32fcdf45236a/c6715f9d-7b03-4dfe-8773-e935ed8c1c03/3efc4452-41e3-4a95-9377-65f50c2f9a74"
+			(reference "C7")
+			(unit 1)
+			(value "100nF")
+			(footprint "simulator:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder")
+		)
+		(path "/9eb7e354-d4d7-4704-bc5a-32fcdf45236a/c6715f9d-7b03-4dfe-8773-e935ed8c1c03/4723aa91-f7df-4fea-bb40-4e2b7a22b53e"
+			(reference "C8")
+			(unit 1)
+			(value "100nF")
+			(footprint "simulator:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder")
+		)
+		(path "/9eb7e354-d4d7-4704-bc5a-32fcdf45236a/c6715f9d-7b03-4dfe-8773-e935ed8c1c03/4bf5aa51-855d-4a51-9372-3dc5968375a1"
+			(reference "C9")
+			(unit 1)
+			(value "100nF")
+			(footprint "simulator:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder")
+		)
+		(path "/9eb7e354-d4d7-4704-bc5a-32fcdf45236a/c6715f9d-7b03-4dfe-8773-e935ed8c1c03/fc112231-c3d4-41b9-b305-ec8035583eb7"
+			(reference "C10")
+			(unit 1)
+			(value "4.7uF")
+			(footprint "simulator:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder")
+		)
+		(path "/9eb7e354-d4d7-4704-bc5a-32fcdf45236a/c6715f9d-7b03-4dfe-8773-e935ed8c1c03/f58b1544-abea-4f68-a308-86adec82ad56"
+			(reference "C11")
+			(unit 1)
+			(value "100nF")
+			(footprint "simulator:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder")
+		)
+		(path "/9eb7e354-d4d7-4704-bc5a-32fcdf45236a/c6715f9d-7b03-4dfe-8773-e935ed8c1c03/907e6db6-5390-4c22-a1f1-55f3fa0160b5"
+			(reference "C12")
+			(unit 1)
+			(value "10nF")
+			(footprint "simulator:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder")
+		)
+		(path "/9eb7e354-d4d7-4704-bc5a-32fcdf45236a/c6715f9d-7b03-4dfe-8773-e935ed8c1c03/637c8564-38ea-4189-aa97-3c6b526f0a55"
+			(reference "C13")
+			(unit 1)
+			(value "1uF")
+			(footprint "simulator:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder")
+		)
+		(path "/9eb7e354-d4d7-4704-bc5a-32fcdf45236a/c6715f9d-7b03-4dfe-8773-e935ed8c1c03/f62e73a4-dbb7-4a16-86d3-16bd7abbdda6"
+			(reference "C14")
+			(unit 1)
+			(value "100nF")
+			(footprint "simulator:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder")
+		)
+		(path "/9eb7e354-d4d7-4704-bc5a-32fcdf45236a/c6715f9d-7b03-4dfe-8773-e935ed8c1c03/5edf953d-be75-4678-a886-ccc81697cfb1"
+			(reference "C15")
+			(unit 1)
+			(value "1uF")
+			(footprint "simulator:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder")
+		)
+		(path "/9eb7e354-d4d7-4704-bc5a-32fcdf45236a/c6715f9d-7b03-4dfe-8773-e935ed8c1c03/81ea4968-c038-4bea-a332-e4821a50fc50"
+			(reference "#PWR19")
+			(unit 1)
+			(value "+3V3")
+			(footprint "")
+		)
+		(path "/9eb7e354-d4d7-4704-bc5a-32fcdf45236a/c6715f9d-7b03-4dfe-8773-e935ed8c1c03/da28e5b3-63bb-4739-bd8a-d490e7d5a501"
+			(reference "#PWR20")
+			(unit 1)
+			(value "GND")
+			(footprint "")
+		)
+		(path "/9eb7e354-d4d7-4704-bc5a-32fcdf45236a/c6715f9d-7b03-4dfe-8773-e935ed8c1c03/0b61f16f-bfe3-4569-be5e-4c423d9e55ab"
+			(reference "#PWR21")
+			(unit 1)
+			(value "GND")
+			(footprint "")
+		)
+		(path "/9eb7e354-d4d7-4704-bc5a-32fcdf45236a/c6715f9d-7b03-4dfe-8773-e935ed8c1c03/51fe62a3-1ac3-47a4-936a-a9b86f057687"
+			(reference "#PWR22")
+			(unit 1)
+			(value "GND")
+			(footprint "")
+		)
+		(path "/9eb7e354-d4d7-4704-bc5a-32fcdf45236a/c6715f9d-7b03-4dfe-8773-e935ed8c1c03/c94aca77-d4d5-47e1-84cf-1c1632fcc6e4"
+			(reference "#PWR23")
+			(unit 1)
+			(value "GND")
+			(footprint "")
+		)
+		(path "/9eb7e354-d4d7-4704-bc5a-32fcdf45236a/c6715f9d-7b03-4dfe-8773-e935ed8c1c03/03e7aee1-8986-43ed-86af-52d97b5a6add"
+			(reference "#PWR24")
+			(unit 1)
+			(value "GND")
+			(footprint "")
+		)
+		(path "/9eb7e354-d4d7-4704-bc5a-32fcdf45236a/c6715f9d-7b03-4dfe-8773-e935ed8c1c03/2e68d3fc-9940-4fc4-adc9-bc90f90114a7"
+			(reference "#PWR25")
+			(unit 1)
+			(value "GND")
+			(footprint "")
+		)
+		(path "/9eb7e354-d4d7-4704-bc5a-32fcdf45236a/c6715f9d-7b03-4dfe-8773-e935ed8c1c03/a5cf0bb6-7536-4008-ab51-61ef3ee84e32"
+			(reference "#PWR26")
+			(unit 1)
+			(value "GND")
+			(footprint "")
+		)
+		(path "/9eb7e354-d4d7-4704-bc5a-32fcdf45236a/c6715f9d-7b03-4dfe-8773-e935ed8c1c03/13ad657a-ba85-410c-9ac5-ae796434a93d"
+			(reference "#PWR27")
+			(unit 1)
+			(value "GND")
+			(footprint "")
+		)
+		(path "/9eb7e354-d4d7-4704-bc5a-32fcdf45236a/c6715f9d-7b03-4dfe-8773-e935ed8c1c03/019ef5eb-441f-4bf0-aaf1-84927ac6c7ad"
+			(reference "#PWR28")
+			(unit 1)
+			(value "GND")
+			(footprint "")
+		)
+		(path "/9eb7e354-d4d7-4704-bc5a-32fcdf45236a/c6715f9d-7b03-4dfe-8773-e935ed8c1c03/b1a2f11f-8583-45e5-85ab-72d0acc4fe29"
+			(reference "#PWR29")
+			(unit 1)
+			(value "GND")
+			(footprint "")
+		)
+		(path "/9eb7e354-d4d7-4704-bc5a-32fcdf45236a/c6715f9d-7b03-4dfe-8773-e935ed8c1c03/d061850c-cc0b-419a-abbf-c08c8d7d3ea4"
+			(reference "#PWR30")
+			(unit 1)
+			(value "+3V3")
+			(footprint "")
+		)
+		(path "/9eb7e354-d4d7-4704-bc5a-32fcdf45236a/c6715f9d-7b03-4dfe-8773-e935ed8c1c03/c42622ec-6d15-43e5-a3d7-2f5972a8eafd"
+			(reference "#PWR31")
+			(unit 1)
+			(value "GND")
+			(footprint "")
+		)
+		(path "/9eb7e354-d4d7-4704-bc5a-32fcdf45236a/c6715f9d-7b03-4dfe-8773-e935ed8c1c03/1834a430-38d9-45f9-b435-eb4b3d582778"
+			(reference "#PWR32")
+			(unit 1)
+			(value "+3V3")
+			(footprint "")
+		)
+		(path "/9eb7e354-d4d7-4704-bc5a-32fcdf45236a/c6715f9d-7b03-4dfe-8773-e935ed8c1c03/7f52f76b-94ef-48bc-a4f1-16d96ab7044a"
+			(reference "Y1")
+			(unit 1)
+			(value "8MHz")
+			(footprint "simulator:Crystal_SMD_HC49-SD_HandSoldering")
+		)
+		(path "/9eb7e354-d4d7-4704-bc5a-32fcdf45236a/c6715f9d-7b03-4dfe-8773-e935ed8c1c03/19b5f59a-a05d-4b6b-9be4-77c464f80347"
+			(reference "C17")
+			(unit 1)
+			(value "15pF")
+			(footprint "simulator:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder")
+		)
+		(path "/9eb7e354-d4d7-4704-bc5a-32fcdf45236a/c6715f9d-7b03-4dfe-8773-e935ed8c1c03/f9ecd016-9f62-4965-bfe8-e59e8eec7078"
+			(reference "C18")
+			(unit 1)
+			(value "15pF")
+			(footprint "simulator:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder")
+		)
+		(path "/9eb7e354-d4d7-4704-bc5a-32fcdf45236a/c6715f9d-7b03-4dfe-8773-e935ed8c1c03/f1b9d932-34ae-4f71-a068-4fb1f77ea276"
+			(reference "#PWR33")
+			(unit 1)
+			(value "GND")
+			(footprint "")
+		)
+		(path "/9eb7e354-d4d7-4704-bc5a-32fcdf45236a/c6715f9d-7b03-4dfe-8773-e935ed8c1c03/16c93708-48eb-4c33-a3da-aeb2705be3f9"
+			(reference "#PWR34")
+			(unit 1)
+			(value "GND")
+			(footprint "")
+		)
+		(path "/9eb7e354-d4d7-4704-bc5a-32fcdf45236a/c6715f9d-7b03-4dfe-8773-e935ed8c1c03/de8c981b-21d5-47aa-8632-064961af20aa"
+			(reference "C16")
+			(unit 1)
+			(value "100nF")
+			(footprint "simulator:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder")
+		)
+		(path "/9eb7e354-d4d7-4704-bc5a-32fcdf45236a/c6715f9d-7b03-4dfe-8773-e935ed8c1c03/697aca59-363b-41ff-a0e5-e936ed62f8fc"
+			(reference "SW1")
+			(unit 1)
+			(value "RESET")
+			(footprint "simulator:SW_PUSH_6mm")
+		)
+		(path "/9eb7e354-d4d7-4704-bc5a-32fcdf45236a/c6715f9d-7b03-4dfe-8773-e935ed8c1c03/fe5571a5-589b-4d33-9430-d43706f2b71e"
+			(reference "#PWR35")
+			(unit 1)
+			(value "GND")
+			(footprint "")
+		)
+		(path "/9eb7e354-d4d7-4704-bc5a-32fcdf45236a/c6715f9d-7b03-4dfe-8773-e935ed8c1c03/6bcc0f70-6e6e-405c-b522-c4c44f8aa2a0"
+			(reference "#PWR36")
+			(unit 1)
+			(value "GND")
+			(footprint "")
+		)
+		(path "/9eb7e354-d4d7-4704-bc5a-32fcdf45236a/c6715f9d-7b03-4dfe-8773-e935ed8c1c03/0fed810f-a737-4409-9cab-908df6a2e25b"
+			(reference "J5")
+			(unit 1)
+			(value "SWD 2x10 (ST-LINK/V2-ISOL)")
+			(footprint "simulator:IDC-Header_2x10_P2.54mm_Vertical")
+		)
+		(path "/9eb7e354-d4d7-4704-bc5a-32fcdf45236a/c6715f9d-7b03-4dfe-8773-e935ed8c1c03/f1f8efde-4537-4ee0-88b3-8be98ff74824"
+			(reference "#PWR37")
+			(unit 1)
+			(value "+3V3")
+			(footprint "")
+		)
+		(path "/9eb7e354-d4d7-4704-bc5a-32fcdf45236a/c6715f9d-7b03-4dfe-8773-e935ed8c1c03/5081cbbb-4d35-4ef3-a250-82887249cf98"
+			(reference "#PWR38")
+			(unit 1)
+			(value "GND")
+			(footprint "")
+		)
+		(path "/9eb7e354-d4d7-4704-bc5a-32fcdf45236a/c6715f9d-7b03-4dfe-8773-e935ed8c1c03/f97b3291-1ebb-4dc9-9dc7-3cc12de6ca86"
+			(reference "#PWR39")
+			(unit 1)
+			(value "GND")
+			(footprint "")
+		)
+		(path "/9eb7e354-d4d7-4704-bc5a-32fcdf45236a/c6715f9d-7b03-4dfe-8773-e935ed8c1c03/a5dcab88-3a1d-454b-a811-e82d8e9f030c"
+			(reference "#PWR40")
+			(unit 1)
+			(value "GND")
+			(footprint "")
+		)
+		(path "/9eb7e354-d4d7-4704-bc5a-32fcdf45236a/c6715f9d-7b03-4dfe-8773-e935ed8c1c03/5bd566fe-a12a-44de-9f7c-044d6b47d8cf"
+			(reference "R4")
+			(unit 1)
+			(value "10k")
+			(footprint "simulator:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder")
+		)
+		(path "/9eb7e354-d4d7-4704-bc5a-32fcdf45236a/c6715f9d-7b03-4dfe-8773-e935ed8c1c03/2a2b6811-458b-4a5f-9284-6e185e41ea85"
+			(reference "JP1")
+			(unit 1)
+			(value "BOOT0 jumper")
+			(footprint "simulator:PinHeader_1x02_P2.54mm_Vertical")
+		)
+		(path "/9eb7e354-d4d7-4704-bc5a-32fcdf45236a/c6715f9d-7b03-4dfe-8773-e935ed8c1c03/666588ad-7996-490e-a550-b9efef23b970"
+			(reference "TP5")
+			(unit 1)
+			(value "MCO")
+			(footprint "simulator:TestPoint_Keystone_5005-5009_Compact")
+		)
+		(path "/9eb7e354-d4d7-4704-bc5a-32fcdf45236a/c6715f9d-7b03-4dfe-8773-e935ed8c1c03/764b4d64-ccd6-49ac-92ea-7a69d0a418f5"
+			(reference "#PWR41")
+			(unit 1)
+			(value "+3V3")
+			(footprint "")
+		)
+		(path "/9eb7e354-d4d7-4704-bc5a-32fcdf45236a/c6715f9d-7b03-4dfe-8773-e935ed8c1c03/ad093eb4-87eb-467e-9b3f-36e903d1ecb7"
+			(reference "#PWR42")
+			(unit 1)
+			(value "GND")
+			(footprint "")
+		)
+)
+	(wire
+	(pts
+		(xy 50.8 40.64) (xy 76.2 40.64)
+	)
+	(stroke
+		(width 0)
+		(type default)
+	)
+	(uuid "e81e521d-6ed3-45a0-8260-8d25a9e1306b")
+)
+	(wire
+	(pts
+		(xy 50.8 43.18) (xy 76.2 43.18)
+	)
+	(stroke
+		(width 0)
+		(type default)
+	)
+	(uuid "927abdfc-d9a8-4e59-bd37-52fea807552c")
+)
 	(sheet_instances
 		(path "/"
 			(page "1")

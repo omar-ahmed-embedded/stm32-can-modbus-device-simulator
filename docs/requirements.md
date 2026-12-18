@@ -150,7 +150,7 @@ t3.5 values for REQ-52 (loaded into the USART receiver-timeout register, counted
 | REQ-94 | HAL calls on FDCAN and USART DE / receiver timeout carry a comment naming the register bits they set. | MUST | I (12.2) | |
 | REQ-95 | No task stack exceeds 80 % of its size (high-water mark) under worst-case fault load. | MUST | T (11.1) | 20 % margin is our own choice. |
 | REQ-96 | A response-time analysis shows all deadlines (Modbus reply, CAN periods) are met under worst-case fault load. | MUST | A (11.2) | |
-| REQ-97 | An independent watchdog resets the board if the firmware hangs. | SHOULD | T (11.1) | Added by Claude, not in the original plan. |
+| REQ-97 | An independent watchdog resets the board if the firmware hangs. | SHOULD | T (11.1) | Added during planning, not in the original plan. |
 
 ## 10. Definition of done for rev A
 

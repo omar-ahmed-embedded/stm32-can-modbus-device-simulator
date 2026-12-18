@@ -295,7 +295,7 @@
 		(remove_unused_layers no)
 		(uuid "dc834195-01dc-42ec-83f9-3044efe2074a")
 	)
-	(pad "1" thru_hole circle
+	(pad "2" thru_hole circle
 		(at 6.5 0 90)
 		(size 2 2)
 		(drill 1.1)
@@ -303,7 +303,7 @@
 		(remove_unused_layers no)
 		(uuid "9bff696e-f4e2-4d30-9078-7d0e4fe03cce")
 	)
-	(pad "2" thru_hole circle
+	(pad "3" thru_hole circle
 		(at 0 4.5 90)
 		(size 2 2)
 		(drill 1.1)
@@ -311,7 +311,7 @@
 		(remove_unused_layers no)
 		(uuid "fb69a4ef-5631-4eec-95ae-371086c3a151")
 	)
-	(pad "2" thru_hole circle
+	(pad "4" thru_hole circle
 		(at 6.5 4.5 90)
 		(size 2 2)
 		(drill 1.1)

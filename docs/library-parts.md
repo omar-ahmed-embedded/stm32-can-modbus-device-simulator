@@ -46,7 +46,7 @@ Tool versions: KiCad 10.0.8. Checks done 2026-12-12.
 | J4 | 1x16 female header 2.54 mm (generic, part in 1.7) | `Conn_01x16` | `PinSocket_1x16_P2.54mm_Vertical` | same name `.step` | KiCad |
 | J5 | 2x10 shrouded box header 2.54 mm (generic) | `Conn_ARM_JTAG_SWD_20` | `IDC-Header_2x10_P2.54mm_Vertical` | same name `.step` | KiCad `Connector:Conn_ARM_JTAG_SWD_20` |
 | JP1, JP2 | 1x2 header 2.54 mm + shunt (generic) | `Conn_01x02` | `PinHeader_1x02_P2.54mm_Vertical` | same name `.step` | KiCad |
-| SW1 | 6x6 mm tactile switch (generic) | `SW_Push` | `SW_PUSH_6mm` | `SW_PUSH_6mm.step` | KiCad |
+| SW1 | 6x6 mm tactile switch (generic) | `SW_Push` (4 pins since task 1.4) | `SW_PUSH_6mm` (pads 1-4 since task 1.4) | `SW_PUSH_6mm.step` | KiCad |
 | TP* | Keystone 5005-5009 compact test point (generic family) | `TestPoint` | `TestPoint_Keystone_5005-5009_Compact` | same name `.step` | KiCad |
 | R* | 0805 resistor | `R` | `R_0805_2012Metric_Pad1.20x1.40mm_HandSolder` | `R_0805_2012Metric.step` | KiCad |
 | C* | 0805 capacitor | `C` | `C_0805_2012Metric_Pad1.18x1.45mm_HandSolder` | `C_0805_2012Metric.step` | KiCad |
@@ -109,6 +109,24 @@ Checked after the change: ERC, a netlist export (all 20 J1 pads and all 4 U2 pad
 - Checked: ERC (0 violations), netlist export (U6 pins 1-5 on VBUS_FUSED, GND, GND, unconnected, +5V),
   and "Update PCB from Schematic" on a scratch copy of `hardware/` (18 footprints added, 59 pads bound,
   none skipped).
+
+## Changes to library parts (task 1.4)
+
+Same rule as in task 1.3: every pad its own visible symbol pin.
+
+| Part | Before | After | Why |
+|---|---|---|---|
+| U1 `STM32G474RET6` symbol | VSS pins 15, 31, 47, 63 all at (0, −48.26); 31, 47, 63 hidden and `passive`; VSSA 27 at x = 2.54 | VSS 15, 31, 47, 63 at x = −5.08, −2.54, 0, 2.54 and VSSA 27 at x = 5.08 on the bottom edge, all visible, all `power_in` | One wire per VSS pad; the four VSS pins no longer join invisibly inside the symbol |
+| J5 `Conn_ARM_JTAG_SWD_20` symbol | GND pins 4, 6, 8, 10, 12, 14, 16, 18, 20 all at (−2.54, −20.32), eight of them hidden; signal pins typed from the probe's side (TRST, TDI, SWDIO, SWCLK `output`, ...) | The nine GND pins spread along the bottom edge at 2.54 mm pitch (x = −10.16 to 10.16), all visible; every pin except 1 and 2 (`power_in`) is `passive` | Pins 10 and 14 must stay open (SWIM on the ST-LINK/V2-ISOL, component-selection.md 3.3), which is impossible while they are stacked on GND. A connector drives nothing itself, so `passive` is its correct type; the old `output` on pin 3 (tied to GND) would have given a false ERC error |
+| U1 `STM32G474RET6` symbol, pin names | Pins 5, 6, 7, 61 named PF0, PF1, PG10, PB8 | Named PF0-OSC_IN, PF1-OSC_OUT, PG10-NRST, PB8-BOOT0 (DS12288 pinout table) | The sheet shows the crystal, reset and boot role of these pins |
+| J5 `Conn_ARM_JTAG_SWD_20` symbol, names and positions | Pins 10 and 14 named GND; pin 19 at y −10.16, pin 17 at y −12.7 | Pins 10 and 14 named SWIM; pin 19 at y −7.62, pin 17 at y −10.16 (pin marker moved with it); the leftover marker under pin 10 removed | Pins 10 and 14 are open on our board, so a "GND" name looked like a forgotten ground. Moving 17 and 19 up keeps their names clear of the bottom-row pin names |
+| SW1 `SW_Push` symbol and `SW_PUSH_6mm` footprint | Symbol: 2 pins. Footprint: 4 pads numbered 1, 1, 2, 2 | Symbol: 4 pins, 1-2 on the left contact, 3-4 on the right, with a line showing each internal link. Footprint: pads (0, 0) = 1, (6.5, 0) = 2, (0, 4.5) = 3, (6.5, 4.5) = 4 | Two pads with the same number are joined invisibly, which the no-hidden-pins rule forbids. The pads that shared a number are the legs the switch joins inside, so 1-2 and 3-4 stay pairs |
+
+Checked: ERC on the MCU sheet (0 errors), netlist export (U1 pins 15, 27,
+31, 47, 63 on GND; J5 pins 3, 4, 5, 6, 8, 12, 16, 18, 20 on GND; 10, 11, 14, 17, 19 unconnected;
+SW1 1, 2 on GND and 3, 4 on NRST), and
+"Update PCB from Schematic" on a scratch copy of `hardware/` (38 footprints, 180 pads, every pad on a
+net, nothing skipped).
 
 ## Open items
 

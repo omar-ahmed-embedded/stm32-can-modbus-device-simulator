@@ -119,7 +119,7 @@ If the OLED is fed from 5 V instead (decided in task 1.5, section 6), its 90 mA 
 
 ### 3.1 MCU: STM32G474RET6 (D-01) — out of stock at DigiKey, bought from Bürklin (D-32)
 
-DigiKey on 2026-12-06: **0 in stock, 52-week manufacturer lead time, no restock date.** The variants that would fit the same footprint are also at 0: STM32G474RET3, RCT6, RBT6. Mouser and Newark did not answer the automated check; LCSC returned no listing. Omar's decision (D-32): the MCU is bought from **Bürklin**, article number **51S2440** (https://www.buerklin.com/en/p/stmicroelectronics/microcontrollers/stm32g474ret6/51S2440/). It is the same part, so the footprint, pinout and every datasheet value below stay as they are. Bürklin stock and price are **not recorded by Claude**: their site refuses automated requests (HTTP 403). Omar checks them by hand and writes them into the BOM; check again when ordering (task 1.7).
+DigiKey on 2026-12-06: **0 in stock, 52-week manufacturer lead time, no restock date.** The variants that would fit the same footprint are also at 0: STM32G474RET3, RCT6, RBT6. Mouser and Newark did not answer the automated check; LCSC returned no listing. Omar's decision (D-32): the MCU is bought from **Bürklin**, article number **51S2440** (https://www.buerklin.com/en/p/stmicroelectronics/microcontrollers/stm32g474ret6/51S2440/). It is the same part, so the footprint, pinout and every datasheet value below stay as they are. Bürklin stock and price are **not recorded by the automated check**: their site refuses automated requests (HTTP 403). Omar checks them by hand and writes them into the BOM; check again when ordering (task 1.7).
 
 Datasheet values used in this task (DS12288 Rev 6):
 
